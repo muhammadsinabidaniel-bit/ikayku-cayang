@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BUAT IKAYKU SAYANGG💖</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            margin-top: 100px;
+            overflow: hidden;
+            transition: background 2s ease;
+        }
+
+        h1, h2 {
+            position: relative;
+            z-index: 2;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+        }
+
+        #noBtn {
+            position: absolute;
+        }
+
+        #hasil {
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        .heart {
+            position: fixed;
+            top: -20px;
+            font-size: 24px;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="judul">KAMU SAYANG SAMA AKU GAA 🤔</h1>
+
+    <button onclick="jawabYes()">Yes</button>
+    <button id="noBtn" onmouseover="lari()">No</button>
+
+    <h2 id="hasil"></h2>
+
+    <script>
+        function jawabYes() {
+
+            // Background langsung ke body (lebih aman)
+            document.body.style.backgroundImage = "url('gojo.png')";
+            document.body.style.backgroundSize = "contain";
+            document.body.style.backgroundRepeat = "no-repeat";
+            document.body.style.backgroundPosition = "center";
+
+            // Ubah text jadi hitam
+            document.getElementById("judul").style.color = "black";
+
+            var hasil = document.getElementById("hasil");
+            hasil.innerHTML = "I LOVEE YOUU IKAY SAYANG!";
+            hasil.style.color = "black";
+            hasil.style.opacity = "1";
+
+            // Hati jatuh
+            for (let i = 0; i < 25; i++) {
+                let heart = document.createElement("div");
+                heart.className = "heart";
+                heart.innerHTML = "💖";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+                heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 4000);
+            }
+        }
+
+        function lari() {
+            var x = Math.random() * (window.innerWidth - 100);
+            var y = Math.random() * (window.innerHeight - 50);
+
+            var tombol = document.getElementById("noBtn");
+            tombol.style.left = x + "px";
+            tombol.style.top = y + "px";
+        }
+    </script>
+
+</body>
+</html>
